@@ -17,7 +17,7 @@ import lombok.ToString;
 @Setter@Getter@ToString
 @AllArgsConstructor
 @Entity
-@AttributeOverride(name="cart_id",column = @Column(name="id"))
+@AttributeOverride(name="id",column = @Column(name="id"))
 public class CartItem extends BaseEntity{
 	@ManyToOne
 	@JoinColumn(name="user_id",nullable = false)

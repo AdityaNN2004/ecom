@@ -1,18 +1,25 @@
 package com.ecom.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
-@Setter@Getter@ToString
-@RequiredArgsConstructor
+@Getter
+@Setter
+@ToString
+@NoArgsConstructor
+@AllArgsConstructor
 public class UserDto {
-	private final String id;
-	private final String firstName;
-	private final String middleName;
-	private final String lastName;
-	private final String email;
-	private final String phoneNo;
-	private final AddressDto adress;
+	private String id;
+	@NotBlank
+	private String firstName;
+	private String middleName;
+	@NotBlank
+	private String lastName;
+	private String email;
+	private String phoneNo;
+	private AddressDto address;
 }

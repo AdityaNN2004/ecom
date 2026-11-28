@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
 
 import com.ecom.dto.ProductResponse;
 import com.ecom.service.ProductService;
@@ -31,11 +32,11 @@ public class ProductController {
 		return ResponseEntity.ok(productService.getAllProducts());
 	}
 	@PostMapping
-	public ResponseEntity<ProductResponse> createProduct(@RequestBody ProductResponse dto){
+	public ResponseEntity<ProductResponse> createProduct(@Valid @RequestBody ProductResponse dto){
 		return new ResponseEntity<ProductResponse>(productService.createProduct(dto),HttpStatus.CREATED);
 	}
 	@PutMapping("/{id}")
-	public ResponseEntity<ProductResponse> editProduct(@PathVariable Long id,@RequestBody ProductResponse dto){
+	public ResponseEntity<ProductResponse> editProduct(@PathVariable Long id,@Valid @RequestBody ProductResponse dto){
 		return productService.updateProduct(id, dto)
 				.map(ResponseEntity::ok)
 				.orElseGet(()->ResponseEntity.notFound().build());

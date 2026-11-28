@@ -19,7 +19,7 @@ import lombok.ToString;
 @AllArgsConstructor
 @Setter@ToString@Getter
 @Table(name="order_items")
-@AttributeOverride(name="order_item_id",column=@Column(name="id"))
+@AttributeOverride(name="id",column=@Column(name="id"))
 public class OrderItems extends BaseEntity{
 	@ManyToOne
 	@JoinColumn(name="product_id",nullable = false)
@@ -28,6 +28,7 @@ public class OrderItems extends BaseEntity{
 	private BigDecimal price;
 	@ManyToOne
 	@JoinColumn(name="order_id",nullable = false)
+	@ToString.Exclude
 	private Order order;
 	@Column(name="sub_total")
 	private BigDecimal subTotal; 
