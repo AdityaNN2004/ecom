@@ -12,6 +12,8 @@ import lombok.NoArgsConstructor;
 public class OrderItemDto {
 	private Long id;
 	private Long productId;
+	private String name;
+	private String imageUrl;
 	private Integer quantity;
 	private BigDecimal price;
 	private BigDecimal subTotal;

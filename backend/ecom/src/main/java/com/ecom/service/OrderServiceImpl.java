@@ -103,6 +103,8 @@ public class OrderServiceImpl implements OrderService {
                         .map(orderItem -> new OrderItemDto(
                                 orderItem.getId(),
                                 orderItem.getProduct().getId(),
+                                orderItem.getProduct().getName(),      // <-- Add this
+                                orderItem.getProduct().getImageUrl(),  // <-- Add this
                                 orderItem.getQuantity(),
                                 orderItem.getPrice(),
                                 orderItem.getSubTotal()
@@ -136,6 +138,41 @@ public class OrderServiceImpl implements OrderService {
                 
         order.setStatus(status);
         // Because the method is @Transactional, Hibernate will automatically save the change!
+        
+        return mapToOrderResponse(order);
+    }
+    @Override
+    @Transactional(readOnly = true)
+    public List<OrderResponse> getAllOrdersForAdmin() {
+        // Make sure you have @EntityGraph(attributePaths = {"orderItems", "orderItems.product"}) in your repository!
+        return orderRepository.findAll().stream()
+                .sorted((a, b) -> b.getCreatedOn().compareTo(a.getCreatedOn())) // Newest first
+                .map(this::mapToOrderResponse)
+                .toList();
+    }
+    @Override
+    @Transactional
+    public OrderResponse cancelOrder(Long orderId) {
+        User user = userService.getCurrentUser();
+        Order order = orderRepository.findByIdAndUserId(orderId, user.getId())
+                .orElseThrow(() -> new OrderNotFoundException(orderId));
+
+        // 1. Validate that the order can be cancelled
+        if (order.getStatus() == OrderStatus.SHIPPED || 
+            order.getStatus() == OrderStatus.DELIVERED || 
+            order.getStatus() == OrderStatus.CANCELLED) {
+            throw new IllegalStateException("Cannot cancel an order that is already " + order.getStatus());
+        }
+
+        // 2. Refund the stock
+        for (OrderItems item : order.getOrderItems()) {
+            Product product = item.getProduct();
+            product.setStocks(product.getStocks() + item.getQuantity());
+            // (Assuming you are inside a transaction, Hibernate will automatically save this)
+        }
+
+        // 3. Update Status
+        order.setStatus(OrderStatus.CANCELLED);
         
         return mapToOrderResponse(order);
     }

@@ -11,4 +11,6 @@ public interface OrderService {
     List<OrderResponse> getMyOrders();          // <-- NEW
     OrderResponse getOrderById(Long id);
 	OrderResponse updateOrderStatus(Long id, OrderStatus status);
+	List<OrderResponse> getAllOrdersForAdmin();
+	OrderResponse cancelOrder(Long orderId);
 }
