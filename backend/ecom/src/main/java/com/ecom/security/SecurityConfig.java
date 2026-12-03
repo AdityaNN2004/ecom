@@ -53,7 +53,7 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
         
         // Reads comma-separated URLs from ALLOWED_ORIGINS env var, defaults to localhost:5173
-        configuration.setAllowedOrigins(Arrays.asList(allowedOrigins.split(","))); 
+//        configuration.setAllowedOrigins(Arrays.asList(allowedOrigins.split(","))); 
         
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept"));
