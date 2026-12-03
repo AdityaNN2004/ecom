@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const axiosClient = axios.create({
-    baseURL: 'http://localhost:9090/api',
+    baseURL: 'https://ecom-production-9f89a177.up.railway.app/',
     headers: {
         'Content-Type': 'application/json',
     },

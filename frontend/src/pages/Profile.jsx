@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axiosClient from "../api/axiosClient";
+import { toast } from "react-toastify"; // <-- Added import
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -8,7 +9,6 @@ export default function Profile() {
   const [addresses, setAddresses] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Address form state
   const [showForm, setShowForm] = useState(false);
   const [newAddress, setNewAddress] = useState({
     houseNo: "",
@@ -45,6 +45,7 @@ export default function Profile() {
     e.preventDefault();
     try {
       await axiosClient.post("/addresses", newAddress);
+      toast.success("Address added successfully!"); // <-- Added success toast
       setShowForm(false);
       setNewAddress({
         houseNo: "",
@@ -59,7 +60,7 @@ export default function Profile() {
       setLoading(true);
       fetchData();
     } catch (err) {
-      alert("Failed to add address. Check zipcode format.");
+      toast.error("Failed to add address. Check zipcode format."); // <-- Replaced alert
     }
   };
 
@@ -68,20 +69,22 @@ export default function Profile() {
       return;
     try {
       await axiosClient.delete(`/addresses/${id}`);
+      toast.success("Address deleted successfully."); // <-- Added success toast
       setLoading(true);
       fetchData();
     } catch (err) {
-      alert("Failed to delete address");
+      toast.error("Failed to delete address"); // <-- Replaced alert
     }
   };
 
   const handleSetDefault = async (id) => {
     try {
       await axiosClient.put(`/addresses/${id}/default`);
+      toast.success("Default address updated."); // <-- Added success toast
       setLoading(true);
       fetchData();
     } catch (err) {
-      alert("Failed to set default address");
+      toast.error("Failed to set default address"); // <-- Replaced alert
     }
   };
 
@@ -112,7 +115,6 @@ export default function Profile() {
       </nav>
 
       <main className="max-w-4xl mx-auto px-4 py-8 space-y-8">
-        {/* User Info Card */}
         <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-blue-600">
           <h2 className="text-2xl font-bold text-gray-800 mb-4">My Profile</h2>
           <div className="grid grid-cols-2 gap-4 text-gray-700">
@@ -130,7 +132,6 @@ export default function Profile() {
           </div>
         </div>
 
-        {/* Address Book */}
         <div className="bg-white p-6 rounded-lg shadow-md">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-2xl font-bold text-gray-800">My Addresses</h2>

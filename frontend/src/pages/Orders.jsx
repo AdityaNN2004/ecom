@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axiosClient from "../api/axiosClient";
+import { toast } from "react-toastify"; // <-- Added import
 
 export default function Orders() {
   const [orders, setOrders] = useState([]);
@@ -25,23 +26,18 @@ export default function Orders() {
     const loadInitialOrders = async () => {
       await fetchOrders();
     };
-
     loadInitialOrders();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
   const handleCancelOrder = async (orderId) => {
-    if (
-      !window.confirm(
-        "Are you sure you want to cancel this order? This will refund the stock.",
-      )
-    )
-      return;
+    if (!window.confirm("Are you sure you want to cancel this order? This will refund the stock.")) return;
     try {
       await axiosClient.put(`/orders/${orderId}/cancel`);
-      alert("Order cancelled successfully!");
-      fetchOrders(); // Refresh list
+      toast.success("Order cancelled successfully!");
+      fetchOrders();
     } catch (err) {
-      alert(err.response?.data?.detail || "Failed to cancel order");
+      toast.error(err.response?.data?.detail || "Failed to cancel order");
     }
   };
 
@@ -89,7 +85,6 @@ export default function Orders() {
                 key={order.id}
                 className="bg-white rounded-lg shadow overflow-hidden border border-gray-200"
               >
-                {/* Order Header */}
                 <div className="bg-gray-50 p-4 border-b border-gray-200 flex justify-between items-center">
                   <div>
                     <p className="text-sm text-gray-500">Order #{order.id}</p>
@@ -115,7 +110,6 @@ export default function Orders() {
                       ₹{order.totalAmount.toFixed(2)}
                     </p>
 
-                    {/* SHOW CANCEL BUTTON ONLY IF CONFIRMED OR PENDING */}
                     {(order.status === "CONFIRMED" ||
                       order.status === "PENDING") && (
                       <button
@@ -128,7 +122,6 @@ export default function Orders() {
                   </div>
                 </div>
 
-                {/* Order Items */}
                 <ul className="divide-y divide-gray-100">
                   {order.orderItems.map((item) => (
                     <li

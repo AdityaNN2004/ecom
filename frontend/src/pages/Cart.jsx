@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axiosClient from "../api/axiosClient";
+import { toast } from "react-toastify";
 
 export default function Cart() {
   const [cartItems, setCartItems] = useState([]);
@@ -8,8 +9,6 @@ export default function Cart() {
   const [selectedAddressId, setSelectedAddressId] = useState("");
   const [loading, setLoading] = useState(true);
   const [placingOrder, setPlacingOrder] = useState(false);
-  
-  // State for the Simulated Payment Modal
   const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   const navigate = useNavigate();
@@ -48,24 +47,22 @@ export default function Cart() {
   const handleRemove = async (productId) => {
     try {
       await axiosClient.delete(`/cart/items/${productId}`);
+      toast.success("Item removed from cart");
       setLoading(true);
       fetchData();
     } catch (err) {
-      alert("Failed to remove item");
-      console.error("Error: ", err);
+      toast.error("Failed to remove item");
     }
   };
 
-  // This function is called when the user clicks "Pay" in the mock modal
   const handlePlaceOrder = async () => {
     setPlacingOrder(true);
     try {
       await axiosClient.post("/orders", { addressId: selectedAddressId });
-      alert("Payment Successful! Order placed.");
+      toast.success("Payment Successful! Order placed.");
       navigate("/orders");
     } catch (err) {
-      alert("Failed to place order. Check your stock.");
-      console.error(err);
+      toast.error("Failed to place order. Check your stock.");
     } finally {
       setPlacingOrder(false);
       setShowPaymentModal(false);
@@ -149,7 +146,6 @@ export default function Cart() {
               ))}
             </ul>
 
-            {/* Checkout Section */}
             <div className="bg-gray-50 p-6 border-t border-gray-200">
               <div className="flex justify-between items-center mb-6">
                 <span className="text-xl font-bold text-gray-800">Total:</span>
@@ -184,7 +180,7 @@ export default function Cart() {
 
               <button
                 onClick={() => {
-                  if (!selectedAddressId) return alert("Select an address first.");
+                  if (!selectedAddressId) return toast.warning("Select an address first.");
                   setShowPaymentModal(true);
                 }}
                 disabled={
@@ -201,7 +197,6 @@ export default function Cart() {
         )}
       </main>
 
-      {/* SIMULATED PAYMENT MODAL */}
       {showPaymentModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white p-8 rounded-lg shadow-xl w-full max-w-md">
