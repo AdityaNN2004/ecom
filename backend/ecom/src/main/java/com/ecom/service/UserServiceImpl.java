@@ -46,7 +46,6 @@ public class UserServiceImpl implements UserService {
         // A dedicated change-email flow should re-issue the token.
 
         user.setFirstName(userDto.getFirstName());
-        user.setMiddleName(userDto.getMiddleName());
         user.setLastName(userDto.getLastName());
         user.setPhoneNo(userDto.getPhoneNo());
 
@@ -67,7 +66,6 @@ public class UserServiceImpl implements UserService {
         return new UserDto(
                 String.valueOf(user.getId()),
                 user.getFirstName(),
-                user.getMiddleName(),
                 user.getLastName(),
                 user.getEmail(),
                 user.getPhoneNo(),

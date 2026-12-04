@@ -16,7 +16,6 @@ public class UserDto {
 	private String id;
 	@NotBlank
 	private String firstName;
-	private String middleName;
 	@NotBlank
 	private String lastName;
 	private String email;

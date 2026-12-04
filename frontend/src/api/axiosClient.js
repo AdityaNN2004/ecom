@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 const axiosClient = axios.create({
-    baseURL: 'https://ecom-production-9f89a177.up.railway.app/',
+    // 1. Added /api to the end of the URL
+    baseURL: 'https://ecom-production-9f89a177.up.railway.app/api',
     headers: {
         'Content-Type': 'application/json',
     },
@@ -19,16 +20,20 @@ axiosClient.interceptors.request.use(
     (error) => Promise.reject(error)
 );
 
-// Response Interceptor: If the backend returns 401 (Unauthorized), log the user out
-// Response Interceptor: If the backend returns 401 (Unauthorized), log the user out
+// Response Interceptor: If the backend returns 401, log the user out
 axiosClient.interceptors.response.use(
     (response) => response,
     (error) => {
         if (error.response && error.response.status === 401) {
-            localStorage.removeItem('token');
-            // Force redirect to login if we are not already there
-            if (window.location.pathname !== '/login') {
-                window.location.href = '/login';
+            // 2. Check if the user is trying to login or register. 
+            // If they are, don't force a redirect. Let the page show the error toast.
+            const isAuthUrl = error.config.url.includes('/auth/login') || error.config.url.includes('/auth/register');
+
+            if (!isAuthUrl) {
+                localStorage.removeItem('token');
+                if (window.location.pathname !== '/login') {
+                    window.location.href = '/login';
+                }
             }
         }
         return Promise.reject(error);
